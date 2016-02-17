@@ -1,8 +1,8 @@
 //VALIDATED
-            storageGet: function (name) {
-                console.log(' --> CyberFight.Framework.Instance static.api > storageGet > returned item with name: ' + name);
-                return player.storage.get(name);
-            },
+            `storageGet: function (name) {`
+                `console.log(' --> CyberFight.Framework.Instance static.api > storageGet > returned item with name: ' + name);`
+                `return player.storage.get(name);`
+            `},`
 
             //VALIDATED
             storageSet: function(name, obj) {
