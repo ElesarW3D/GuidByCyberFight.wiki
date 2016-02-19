@@ -18,7 +18,9 @@
 ` storageGet: function (name) `<br>
 * name - имя объекта извлекаемого с хранилища<br>
 <br>
+
 ### Функция CyberFight.API.intervalSet(name, callback,time=1000)
+
 Позволяет создать таймер и назначить метод обработчик к нему.<br>
 `intervalSet: function (name, callback,time=1000) `
 * name - имя таймера;
@@ -45,7 +47,7 @@
 * to - кластер куда они будут помещены. 
 * count - количество байт для перемещения<br>
 Пример<br>
-`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`
+`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br>  
 `CyberFight.API.move(context.container[subindex].entityid, target, 13);`
 
 ### Функция CyberFight.API.upgrade(from, type)
@@ -54,8 +56,8 @@
 * from - позиция информационного объекта применяемого, который будет преобразован объект потомок.
 * type - Название информационного объекта - потомка. см Дерево объектов<br>
 Пример<br>
-`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`
-`CyberFight.API.move(context.container[subindex].entityid, target, 13);`
+`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br>  
+`CyberFight.API.move(context.container[subindex].entityid, target, 13);`<br>  
 `CyberFight.API.upgrade(target, "Factory");`
 
 ### Функция CyberFight.API.degrade(from, type)
@@ -63,6 +65,7 @@
          `   degrade: function (from, type) `
 * from - позиция информационного объекта применяемого, который будет преобразован объект предок.
 * type - Название информационного объекта - предка. см Дерево объектов<br>
+
 ### Функция CyberFight.API.invoke(from, method, params)
 Позволяет использовать активные методы информационных объектов.<br>
             invoke: function(from, method, params) 
@@ -78,7 +81,8 @@
             `loop: function (length, callback, finishCallback) `
 * length - количество итераций.
 * callback - метод исполняемый по каждой итерации
-* finishCallback - метод исполняемый по завершении всех итераций
+* finishCallback - метод исполняемый по завершении всех итераций<br>
+
 # Дерево объектов
-<BR>В игре существует дерево объектов<BR>
+В игре существует дерево объектов<BR>
 ![дерево объектов](http://s018.radikal.ru/i526/1602/bf/ef4a32a3d6b8.png)
