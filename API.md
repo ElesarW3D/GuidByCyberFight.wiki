@@ -1,16 +1,14 @@
-//VALIDATED
-            `storageGet: function (name) {`
-                `console.log(' --> CyberFight.Framework.Instance static.api > storageGet > returned item with name: ' + name);`
-                `return player.storage.get(name);`
-            `},`
+# Функции API
+Функция предназначена для помещения объекта на сервер в хранилище объектов.<br>
+` storageSet: function(name, obj) `
 
-            //VALIDATED
-            storageSet: function(name, obj) {
-                player.storage.set(name, obj);
-                console.log(' --> CyberFight.Framework.Instance static.api > storageSet > updated');
-            },
+Функция предназначена для получения объекта, помещенного в хранилище объектов.<br>
+` storageGet: function (name) `
 
-            //VALIDATED
+Позволяет создать таймер и подвесить метод обработчик по нему.<br>
+`intervalSet: function (name, callback,time=1000) `
+           
+
             intervalClear: function(name) {
                 clearInterval(player.intervals[name]);
                 delete player.intervals[name];
@@ -18,11 +16,7 @@
             },
 
             //VALIDATED
-            intervalSet: function (name, callback) {
-                if (Object.getOwnPropertyNames(player.intervals).length >= 5) return;
-
-                player.intervals[name] = setInterval(() => { try { callback(); } catch (e) { console.log(e); } }, 1000);
-                console.log(' --> CyberFight.Framework.Instance static.api > intervalSet > interval ' + name + ' created');
+           
             },
 
             //VALIDATED
