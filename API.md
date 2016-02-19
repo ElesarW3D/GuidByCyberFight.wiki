@@ -1,79 +1,80 @@
 # Функции API
+### Функция CyberFight.API.storageSet(name, obj)
 Функция предназначена для помещения объекта на сервер в хранилище объектов.<br>
 ` storageSet: function(name, obj) `
+* name - имя объекта;
+* obj - это объект помещаемый на сервер.<br>
+Пример:<br>
+`function Active() {`<br>
+    `var context = this;`<br>
+    `CyberFight.API.intervalSet('Active', function () {`<br>
+        `context.update();`<br>
+    `});`<br>
+`}`<br>
+`CyberFight.API.storageSet('DD', new Active());`<br>
 
+### Функция CyberFight.API.storageGet(name)
 Функция предназначена для получения объекта, помещенного в хранилище объектов.<br>
-` storageGet: function (name) `
-
-Позволяет создать таймер и подвесить метод обработчик по нему.<br>
+` storageGet: function (name) `<br>
+* name - имя объекта извлекаемого с хранилища<br>
+### Функция CyberFight.API.intervalSet(name, callback,time=1000)
+Позволяет создать таймер и назначить метод обработчик к нему.<br>
 `intervalSet: function (name, callback,time=1000) `
-           
+* name - имя таймера;
+* callback - это метод, который будет выполнять по таймеру.
+* time - интервал таймер в миллисекундах    
+Пример:<br>
+`function Active() {`<br>
+    `var context = this;`<br>
+    `CyberFight.API.intervalSet('Active', function () {`<br>
+        `context.update();`<br>
+    `});`<br>
+### Функция CyberFight.API.intervalClear(name)
+Очищает ранее установленный таймер.<br>
+          `  intervalClear: function(name)`
+  * name - имя таймера;       
+### Функция CyberFight.API.move(from, to, count)
+Метод для атаки байтами и их перемещения в свободные клетки<br>
+Если байты используются для атаки кластера противника, то из его множества байт в данном кластере будет вычтена соответствующее параметру count количество байт, если это величина уйдет в минус, то на месте появится кластер атакующего.
+        `    move: function (from, to, count)`
+* from - позиция информационного объекта применяемого, из которой будут изъяты байты.
+* to - кластер куда они будут помещены. 
+* count - количество байт для перемещения<br>
+Пример<br>
+`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`
+`CyberFight.API.move(context.container[subindex].entityid, target, 13);`
 
-            intervalClear: function(name) {
-                clearInterval(player.intervals[name]);
-                delete player.intervals[name];
-                console.log(' --> CyberFight.Framework.Instance static.api > intervalSet > interval ' + name + ' cleared');
-            },
+### Функция CyberFight.API.upgrade(from, type)
+Позволяет изменить тип информационного объекта, на одного из потомков.<br>
+         `   upgrade: function (from, type) `
+* from - позиция информационного объекта применяемого, который будет преобразован объект потомок.
+* type - Название информационного объекта - потомка. см Дерево объектов<br>
+Пример<br>
+`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`
+`CyberFight.API.move(context.container[subindex].entityid, target, 13);`
+`CyberFight.API.upgrade(target, "Factory");`
 
-            //VALIDATED
-           
-            },
+### Функция CyberFight.API.degrade(from, type)
+ Позволяет изменить тип информационного объекта, на одного из предков.<br>
+         `   degrade: function (from, type) `
+* from - позиция информационного объекта применяемого, который будет преобразован объект предок.
+* type - Название информационного объекта - предка. см Дерево объектов<br>
+### Функция CyberFight.API.invoke(from, method, params)
+Позволяет использовать активные методы информационных объектов.<br>
+            invoke: function(from, method, params) 
+* from - позиция информационного объекта применяемого, который будет использовать метод.
+* type - Название информационного объекта - предка. см Дерево объектов
+* params - параметры используемого метода. Зависят от информационного объекта<br>
 
-            //VALIDATED
-            move: function (from, to, count) {
-                console.log(' --> CyberFight.Framework.Instance static.api > move > called with params [from: ' + from + ', to: ' + to + ', count: ' + count + ']');
-                context.model.add(context.gameTick, new CyberFight.Server.Commands.Move(context.model, from, to, count, context, player), (result) => {});
-            },
+### Функция CyberFight.API.snapshot()
+Возвращает объект содержащий картину мира.<br>
+           ` snapshot: function () `
+### Функция CyberFight.API.loop(length, callback, finishCallback)
+Метод реализующий цикл. Количество итераций не превышает 1000.<br>
+            `loop: function (length, callback, finishCallback) `
+* length - количество итераций.
+* callback - метод исполняемый по каждой итерации
+* finishCallback - метод исполняемый по завершении всех итераций
 
-            //VALIDATED
-            upgrade: function (from, type) {
-                console.log(' --> CyberFight.Framework.Instance static.api > upgrade > called with params [from: ' + from + ', type: ' + type + ']');
-                context.model.add(context.gameTick, new CyberFight.Server.Commands.UpgradeFromAPI(context.model, { entity: {} }, type, from, context, player), (result) => {});
-            },
-
-            //VALIDATED
-            degrade: function (from, type) {
-                console.log(' --> CyberFight.Framework.Instance static.api > degrade > called with params [from: ' + from + ', type: ' + type + ']');
-                context.model.add(context.gameTick, new CyberFight.Server.Commands.DegradeFromAPI(context.model, { entity: {} }, type, from, context, player), (result) => { });
-            },
-
-            //VALIDATED
-            invoke: function(from, method, params) {
-                console.log(' --> CyberFight.Framework.Instance static.api > invoke > called with params [name: ' + method);
-
-                let entity = context.model._controller.getEntityWithid(from);
-                if (entity) entity.handlerExecute(method, params);
-            },
-
-            //VALIDATED
-            snapshot: function () {
-                console.log(' --> CyberFight.Framework.Instance static.api > snapshot > called');
-
-                var snapshot = [];
-                context.model._controller.entities.forEach(function (key, item) {
-                    snapshot.push({
-                        entityid: item.entityid,
-                        clientid: item.clientid === player.clientid ? item.clientid : 0,
-                        bytes: item.clientid === player.clientid ? item.bytes : 0,
-                        entityType: item.clientid === player.clientid ? item.entityType : 1
-                    });
-                });
-
-                snapshot.sort(function (a, b) {
-                    if (a.entityid > b.entityid) return 1;
-                    if (b.entityid > a.entityid) return -1;
-
-                    return 0;
-                });
-
-                return snapshot;
-            },
-
-            //VALIDATED
-            loop: function (length, callback, finishCallback) {
-                if (length > 1000) return;
-
-                player.loop(length, callback, finishCallback);
-            }
 <BR>В игре существует дерево объектов<BR>
 ![дерево объектов](http://s018.radikal.ru/i526/1602/bf/ef4a32a3d6b8.png)
