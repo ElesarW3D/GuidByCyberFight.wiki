@@ -75,3 +75,5 @@
 
                 player.loop(length, callback, finishCallback);
             }
+<BR>В игре существует дерево объектов<BR>
+![дерево объектов](http://s018.radikal.ru/i526/1602/bf/ef4a32a3d6b8.png)
