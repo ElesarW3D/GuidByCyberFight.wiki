@@ -10,7 +10,7 @@
 `Active.prototype.update = function () {`<BR>
     `var snapshot = CyberFight.API.snapshot();`<BR>
 
-    `this.container = [];`<BR>
+    `this.container = [];` <BR>
 
     `var context = this;`<BR>
     `CyberFight.API.loop(255, function (index) {`<BR>
