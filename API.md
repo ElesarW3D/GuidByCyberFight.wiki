@@ -76,16 +76,34 @@
 ### Функция CyberFight.API.snapshot()
 Возвращает объект содержащий картину мира.<br>
            ` snapshot: function () `
+Каждый элемент массива snapshot содержит следующие поля:
+* entityType - возвращает число означающие тип кластера :<br>
+<ol>
+<li>Claster</li>
+<li>Factory </li>
+<li>Detector </li>
+<li>Generator</li>
+<li>Defender</li>
+<li>Disabler </li>
+<li>Improver </li>
+<ol>
+
+* bytes - количество байт в кластере
+* entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя.
+* clientid - содержит id клиента или врага(если он был разведан).
+
+
+### Функция CyberFight.API.clientidGet()
+
+Свойство возвращающее ID клиента.
+
+
 ### Функция CyberFight.API.loop(length, callback, finishCallback)
 Метод реализующий цикл. Количество итераций не превышает 1000.<br>
             `loop: function (length, callback, finishCallback) `
 * length - количество итераций.
 * callback - метод исполняемый по каждой итерации
 * finishCallback - метод исполняемый по завершении всех итераций<br>
-
-### Функция CyberFight.API.clientidGet()
-
-Свойство возвращающее ID клиента.
 
 # Дерево объектов
 В игре существует дерево объектов<BR>
