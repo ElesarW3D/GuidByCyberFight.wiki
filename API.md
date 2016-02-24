@@ -1,4 +1,8 @@
 # Функции API
+
+Что такое API
+инфраструктура
+
 ### Функция CyberFight.API.storageSet(name, obj)
 Функция предназначена для помещения объекта на сервер в хранилище объектов.<br>
 ` storageSet: function(name, obj) `
