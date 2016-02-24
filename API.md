@@ -82,7 +82,7 @@
            ` snapshot: function () `
 Каждый элемент массива snapshot содержит следующие поля:
 * entityType - возвращает число означающие тип кластера :<br>
-<ol>
+<ol type="1">
 <li>Claster</li>
 <li>Factory </li>
 <li>Detector </li>
