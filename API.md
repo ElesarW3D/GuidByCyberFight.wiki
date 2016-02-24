@@ -109,14 +109,3 @@
 * callback - метод исполняемый по каждой итерации
 * finishCallback - метод исполняемый по завершении всех итераций<br>
 
-# Дерево объектов
-В игре существует дерево объектов<BR>
-![дерево объектов](http://s018.radikal.ru/i526/1602/bf/ef4a32a3d6b8.png)
-В каждой игровой ячейке может располагаться информационный объект.<br>
-Все объекты составляют дерево. Корневой узел дерева - [кластер](https://github.com/ElesarW3D/Mathmatic-model-CyberFight/wiki/%D0%9A%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80). Его внутренний узел - [фабрика](https://github.com/ElesarW3D/Mathmatic-model-CyberFight/wiki/%D0%A4%D0%B0%D0%B1%D1%80%D0%B8%D0%BA%D0%B0). Фабрика является родителем следующих объектов:<Br>
-1. [Бластер](https://github.com/ElesarW3D/Mathmatic-model-CyberFight/wiki/%D0%91%D0%BB%D0%B0%D1%81%D1%82%D0%B5%D1%80)<br>
-2. [Усилитель](https://github.com/ElesarW3D/Mathmatic-model-CyberFight/wiki/%D0%A3%D1%81%D0%B8%D0%BB%D0%B8%D1%82%D0%B5%D0%BB%D1%8C)<br>
-3. [Сканер](https://github.com/ElesarW3D/Mathmatic-model-CyberFight/wiki/%D0%A1%D0%BA%D0%B0%D0%BD%D0%B5%D1%80)<br>
-4. [Защитник](https://github.com/ElesarW3D/Mathmatic-model-CyberFight/wiki/%D0%97%D0%B0%D1%89%D0%B8%D1%82%D0%BD%D0%B8%D0%BA)<br>
-5. [Выключатель](https://github.com/ElesarW3D/Mathmatic-model-CyberFight/wiki/%D0%91%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D0%BE%D0%B2%D1%89%D0%B8%D0%BA)<br>
-6. [Генератор](https://github.com/ElesarW3D/Mathmatic-model-CyberFight/wiki/%D0%93%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80)
