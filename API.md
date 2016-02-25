@@ -1,7 +1,7 @@
 # Функции API
 
 ## Функции CyberFight.API.
-### storageSet(string name,function obj)
+### storageSet(string name,object obj)
 Функция предназначена для помещения объекта на сервер в хранилище объектов.<br>
 * name - имя объекта;
 * obj - это объект помещаемый на сервер.<br>
