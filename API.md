@@ -1,11 +1,8 @@
 # Функции API
 
-
-
-
-### Функция CyberFight.API.storageSet(name, obj)
+## Функции CyberFight.API.
+### storageSet(string name,function obj)
 Функция предназначена для помещения объекта на сервер в хранилище объектов.<br>
-` storageSet: function(name, obj) `
 * name - имя объекта;
 * obj - это объект помещаемый на сервер.<br>
 Пример:<br>
@@ -17,16 +14,13 @@
 `}`<br>
 `CyberFight.API.storageSet('DD', new Active());`<br>
 
-### Функция CyberFight.API.storageGet(name)
+### storageGet(string name)
 Функция предназначена для получения объекта, помещенного в хранилище объектов.<br>
-` storageGet: function (name) `<br>
 * name - имя объекта извлекаемого с хранилища<br>
 <br>
 
-### Функция CyberFight.API.intervalSet(name, callback,time=1000)
-
+### intervalSet(string name, fanction callback,string time=1000)
 Позволяет создать таймер и назначить метод обработчик к нему.<br>
-`intervalSet: function (name, callback,time=1000) `
 * name - имя таймера;
 * callback - это метод, который будет выполнять по таймеру.
 * time - интервал таймер в миллисекундах    
@@ -37,16 +31,13 @@
         `context.update();`<br>
     `});`<br>
 
-### Функция CyberFight.API.intervalClear(name)
+### intervalClear(string name)
 Очищает ранее установленный таймер.<br>
-          `  intervalClear: function(name)`
   * name - имя таймера;     <br>  
 
-### Функция CyberFight.API.move(from, to, count)
+### move(int from,int to,int count)
 
-Метод для атаки байтами и их перемещения в свободные клетки<br>
-Если байты используются для атаки кластера противника, то из его множества байт в данном кластере будет вычтена соответствующее параметру count количество байт, если это величина уйдет в минус, то на месте появится кластер атакующего.
-        `    move: function (from, to, count)`
+Метод для перемещения байт<br>
 * from - позиция информационного объекта применяемого, из которой будут изъяты байты.
 * to - кластер куда они будут помещены. 
 * count - количество байт для перемещения<br>
@@ -54,9 +45,8 @@
 `var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br>  
 `CyberFight.API.move(context.container[subindex].entityid, target, 13);`
 
-### Функция CyberFight.API.upgrade(from, type)
-Позволяет изменить тип информационного объекта, на одного из потомков.<br>
-         `   upgrade: function (from, type) `
+### upgrade(int from,string type)
+Позволяет изменить тип информационного объекта, на одного из потомков.<br>    
 * from - позиция информационного объекта применяемого, который будет преобразован объект потомок.
 * type - Название информационного объекта - потомка. см Дерево объектов<br>
 Пример<br>
@@ -64,48 +54,42 @@
 `CyberFight.API.move(context.container[subindex].entityid, target, 13);`<br>  
 `CyberFight.API.upgrade(target, "Factory");`
 
-### Функция CyberFight.API.degrade(from, type)
+### degrade(int from,string type)
  Позволяет изменить тип информационного объекта, на одного из предков.<br>
-         `   degrade: function (from, type) `
+        
 * from - позиция информационного объекта применяемого, который будет преобразован объект предок.
 * type - Название информационного объекта - предка. см Дерево объектов<br>
 
-### Функция CyberFight.API.invoke(from, method, params)
+### invoke(int from,string method,object[] params)
 Позволяет использовать активные методы информационных объектов.<br>
-            invoke: function(from, method, params) 
+         
 * from - позиция информационного объекта применяемого, который будет использовать метод.
-* type - Название информационного объекта - предка. см Дерево объектов
+* method - строковое название метода
 * params - параметры используемого метода. Зависят от информационного объекта<br>
 
-### Функция CyberFight.API.snapshot()
+### snapshot()
 Возвращает объект содержащий картину мира.<br>
-           ` snapshot: function () `
 Каждый элемент массива snapshot содержит следующие поля:
 * entityType - возвращает число означающие тип кластера :<br>
-<ol type="1">
-<li>Claster</li>
-<li>Factory </li>
-<li>Detector </li>
-<li>Generator</li>
-<li>Defender</li>
-<li>Disabler </li>
-<li>Improver </li>
-<ol>
-
+1. Claster
+2. Factory 
+3. Detector 
+4. Generator
+5. Defender
+6. Disabler
+7. Improver <br>
 * bytes - количество байт в кластере
 * entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя.
 * clientid - содержит id клиента или врага(если он был разведан).
 
 
-### Функция CyberFight.API.clientidGet()
+### clientidGet()
 
 Свойство возвращающее ID клиента.
 
 
-### Функция CyberFight.API.loop(length, callback, finishCallback)
-Метод реализующий цикл. Количество итераций не превышает 1000.<br>
-            `loop: function (length, callback, finishCallback) `
+### loop(int length, function callback,function  finishCallback)
+Метод реализующий асинхронный цикл. Количество итераций не превышает 1000, таймер между итерациями около 10 мс.<br>
 * length - количество итераций.
 * callback - метод исполняемый по каждой итерации
 * finishCallback - метод исполняемый по завершении всех итераций<br>
-
