@@ -1,38 +1,36 @@
 # Раздел разнообразных боевых кодов
 ### Код для безостановочной генерации фабрик.
-`function Active() {`<BR>
-    `var context = this;`<BR>
-    `CyberFight.API.intervalSet('Active', function () {`<BR>
-        `context.update();`<BR>
-    `});`<BR>
-`}`<BR>
+`function Active() {`
+    `var context = this;`
+    `CyberFight.API.intervalSet('Active', function () {`
+   `     context.update();`
+   ` });`
+`}`
 
-`Active.prototype.update = function () {`<BR>
-    `var snapshot = CyberFight.API.snapshot();`<BR>
+`Active.prototype.update = function () {
+    var snapshot = CyberFight.API.snapshot();`
 
-    `this.container = [];` <BR>
+    this.container = [];
 
-    `var context = this;`<BR>
-    `CyberFight.API.loop(255, function (index) {`<BR>
-        `if (snapshot[index].clientid) { context.container.push(snapshot[index]); }`<BR>
-    `}, function () {`<BR>
-        `CyberFight.API.loop(context.container.length, function (subindex) {`<BR>
-        `var clasterByte = 11;`<BR>
-            `if (context.container[subindex].entityType === 2 && context.container[subindex].bytes > clasterByte) {`<BR>
-                `var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<BR>
-                `var movingByte = 11;`<BR>
-                `CyberFight.API.move(context.container[subindex].entityid, target, movingByte);`<BR>
-                `CyberFight.API.upgrade(target, "Factory");`<BR>
-            `}`<BR>
+    var context = this;
+    CyberFight.API.loop(255, function (index) {
+        if (snapshot[index].clientid) { context.container.push(snapshot[index]); }
+    }, function () {
+        CyberFight.API.loop(context.container.length, function (subindex) {
+            if (context.container[subindex].entityType === 2 && context.container[subindex].bytes > 30) {
+                var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
 
-            `if (context.container[subindex].entityType === 1) {`<BR>
-                `CyberFight.API.move(context.container[subindex].entityid, 1, context.container[subindex].bytes);`<BR>
-                `CyberFight.API.upgrade(1, "Factory");`<BR>
-            `}`<BR>
-        `}, function () {`<BR>
+                CyberFight.API.move(context.container[subindex].entityid, target, 11);
+                CyberFight.API.upgrade(target, "Factory");
+            }
 
-        `});`<BR>
-    `});`<BR>
-`}`<BR>
+            if (context.container[subindex].entityType === 1) {
+                CyberFight.API.move(context.container[subindex].entityid, 1, context.container[subindex].bytes);
+                CyberFight.API.upgrade(1, "Factory");
+            }
+        }, function () {
 
-`CyberFight.API.storageSet('DD', new Active());`<BR>
+        });
+    });
+`}`
+`CyberFight.API.storageSet('DD', new Active());`
