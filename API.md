@@ -8,13 +8,8 @@ API игры - это механизм при помощи которого, в�
 * name - имя объекта;
 * obj - объект помещаемый на сервер.<br>
 Пример:<br>
-`function Active() {`<br>
-    `var context = this;`<br>
-    `CyberFight.API.intervalSet('Active', function () {`<br>
-        `context.update();`<br>
-    `});`<br>
-`}`<br>
-`CyberFight.API.storageSet('DD', new Active());`<br>
+
+`CyberFight.API.storageSet('Message', "Hello, world");`<br>
 
 ### storageGet(string name)
 Функция предназначена для получения объекта, помещенного в хранилище объектов.<br>
