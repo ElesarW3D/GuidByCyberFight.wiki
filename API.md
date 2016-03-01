@@ -3,10 +3,10 @@ API игры - это механизм при помощи которого, в�
 #Функции API
 
 ## Функции CyberFight.API
-### storageSet(string name,object obj)
+### storageSet(name, obj)
 Функция предназначена для помещения объекта на сервер в хранилище объектов.<br>
-* name - имя объекта;
-* obj - объект помещаемый на сервер.<br>
+* name:string - имя объекта;
+* obj:object - объект помещаемый на сервер.<br>
 Пример:<br>
 
 `CyberFight.API.storageSet('Message', "Hello, world");`<br>
@@ -16,66 +16,67 @@ API игры - это механизм при помощи которого, в�
 * name - имя объекта извлекаемого с хранилища<br>
 <br>
 
-### intervalSet(string name, function callback,int time=1000)
+### intervalSet(name, callback,time=1000)
 Позволяет создать таймер и назначить метод обработчик к нему. У каждого пользователя одновременно не может быть более 5 интервалов.<br>
-* name - имя таймера;
-* callback - это метод, который будет выполнять по таймеру.
-* time - интервал таймер в миллисекундах    
+* name:string  - имя таймера;
+* callback:function  - это метод, который будет выполнять по таймеру.
+* time:int  - интервал таймер в миллисекундах    
 Пример:<br>
-`function Active() {`<br>
-    `var context = this;`<br>
-    `CyberFight.API.intervalSet('Active', function () {`<br>
-        `context.update();`<br>
-    `});`<br>
+`CyberFight.API.intervalSet("Tick", function () {`
+      `var tick =  CyberFight.API.storageGet("countTick");`
+      `CyberFight.API.storageSet("countTick",tick+1);`
+   `});`<br>
 
-### intervalClear(string name)
+### intervalClear(name)
 Очищает ранее установленный таймер.<br>
-  * name - имя таймера;     <br>  
+  * name:string  - имя таймера;     <br>  
 
-### move(int from,int to,int count)
+### move(from,to,count)
 
 Метод для перемещения байт<br>
-* from - позиция информационного объекта применяемого, из которой будут изъяты байты.
-* to - кластер куда они будут помещены. 
-* count - количество байт для перемещения<br>
+* from:int - позиция информационного объекта применяемого, из которой будут изъяты байты.
+* to:int - кластер куда они будут помещены. 
+* count:int  - количество байт для перемещения<br>
 Пример<br>
-`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br>  
-`CyberFight.API.move(context.container[subindex].entityid, target, 13);`
+`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br> 
+`var myCluster = CyberFight.API.storageGet("myCluster");`
+`CyberFight.API.move(myCluster, target, 11);`
 
-### upgrade(int from,string type)
+### upgrade(from,type)
 Позволяет изменить тип информационного объекта, на одного из потомков.<br>    
-* from - позиция информационного объекта применяемого, который будет преобразован объект потомок.
-* type - Название информационного объекта - потомка. см Дерево объектов<br>
+* from:int  - позиция информационного объекта применяемого, который будет преобразован объект потомок.
+* type:string - Название информационного объекта - потомка. см Дерево объектов<br>
 Пример<br>
 `var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br>  
-`CyberFight.API.move(context.container[subindex].entityid, target, 13);`<br>  
+`var myCluster = CyberFight.API.storageGet("myCluster");`
+`CyberFight.API.move(myCluster, target, 11);`<br>  
 `CyberFight.API.upgrade(target, "Factory");`
 
-### degrade(int from,string type)
+### degrade(from,type)
  Позволяет изменить тип информационного объекта, на одного из предков.<br>
         
-* from - позиция информационного объекта применяемого, который будет преобразован объект предок.
-* type - Название информационного объекта - предка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
+* from:int - позиция информационного объекта применяемого, который будет преобразован объект предок.
+* type:string - Название информационного объекта - предка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
 
-### invoke(int from,string method,Array params)
+### invoke(from,method,params)
 Позволяет использовать активные методы информационных объектов.<br>
          
-* from - позиция информационного объекта применяемого,в который будет использовать метод;
-* method - строковое название метода. Обязательно с точкой - частью активного имени объекта.
-* params - параметры используемого метода. Зависят от информационного объекта<br>
+* from:int - позиция информационного объекта применяемого,в который будет использовать метод;
+* method:string - строковое название метода. Обязательно с точкой - частью активного имени объекта.
+* params:Array - параметры используемого метода. Зависят от информационного объекта<br>
 
 ### snapshot()
 Возвращает объект содержащий картину мира.<br>
 Каждый элемент массива snapshot содержит следующие поля:
 * entityType - возвращает число означающие тип кластера :<br>
 
-1. Cluster
-2. Factory 
-3. Detector 
-4. Generator
-5. Defender
-6. Disabler
-7. Improver
+1. [Cluster](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
+2. [Factory](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree) 
+3. [Detector] (https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
+4. [Generator](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
+5. [Defender](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
+6. [Disabler](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
+7. [Improver](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
 
 * bytes - количество байт в кластере
 * entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя.
@@ -84,11 +85,11 @@ API игры - это механизм при помощи которого, в�
 
 ### clientidGet()
 
-Свойство возвращающее ID клиента.
+Свойство возвращающее ID клиента подробнее в [инфраструктуре игры](https://github.com/ElesarW3D/GuidByCyberFight/wiki/infrastructure)
 
 
-### loop(int length, function callback,function  finishCallback)
-Метод реализующий асинхронный цикл. Количество итераций не превышает 1000, таймер между итерациями около 10 мс.<br>
-* length - количество итераций.
-* callback - метод исполняемый по каждой итерации
-* finishCallback - метод исполняемый по завершении всех итераций<br>
+### loop(length, callback,finishCallback)
+Метод реализующий асинхронный цикл. Количество итераций не превышает 1000, таймер между итерациями 10 мс.<br>
+* length:int - количество итераций.
+* callback:function - метод исполняемый при наступлении каждой итерации
+* finishCallback:function - метод исполняемый по завершении всех итераций<br>
