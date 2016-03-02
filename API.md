@@ -24,8 +24,8 @@ API игры - это механизм при помощи которого, в�
 ### intervalSet(name, callback,time=1000)
 Позволяет создать таймер и назначить метод обработчик к нему. У каждого пользователя одновременно не может быть более 5 интервалов.<br>
 * name:string  - имя таймера;
-* callback:function  - это метод, который будет выполнять по таймеру.
-* time:int  - интервал таймер в миллисекундах    
+* callback:function  - это метод, который будет выполнять по таймеру;
+* time:int  - интервал таймер в миллисекундах.
 Пример:<br>
 `CyberFight.API.intervalSet("Tick", function () {`
       `var tick =  CyberFight.API.storageGet("countTick");`
@@ -39,9 +39,9 @@ API игры - это механизм при помощи которого, в�
 ### move(from,to,count)
 
 Метод для перемещения байт<br>
-* from:int - позиция информационного объекта применяемого, из которой будут изъяты байты.
-* to:int - кластер куда они будут помещены. 
-* count:int  - количество байт для перемещения<br>
+* from:int - позиция информационного объекта применяемого, из которой будут изъяты байты;
+* to:int - кластер куда они будут помещены;
+* count:int  - количество байт для перемещения.<br>
 Пример<br>
 `var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br> 
 `var myCluster = CyberFight.API.storageGet("myCluster");`
@@ -49,8 +49,8 @@ API игры - это механизм при помощи которого, в�
 
 ### upgrade(from,type)
 Позволяет изменить тип информационного объекта, на одного из потомков.<br>    
-* from:int  - позиция информационного объекта применяемого, который будет преобразован объект потомок.
-* type:string - Название информационного объекта - потомка. см Дерево объектов<br>
+* from:int  - позиция информационного объекта применяемого, который будет преобразован объект потомок;
+* type:string - название информационного объекта - потомка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).<br>
 Пример<br>
 `var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br>  
 `var myCluster = CyberFight.API.storageGet("myCluster");`
@@ -60,31 +60,30 @@ API игры - это механизм при помощи которого, в�
 ### degrade(from,type)
  Позволяет изменить тип информационного объекта, на одного из предков.<br>
         
-* from:int - позиция информационного объекта применяемого, который будет преобразован объект предок.
-* type:string - Название информационного объекта - предка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
+* from:int - позиция информационного объекта применяемого, который будет преобразован объект предок;
+* type:string - название информационного объекта - предка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).<br>
 
 ### invoke(from,method,params)
 Позволяет использовать активные методы информационных объектов.<br>
          
 * from:int - позиция информационного объекта применяемого,в который будет использовать метод;
-* method:string - строковое название метода. Обязательно с точкой - частью активного имени объекта.
-* params:Array - параметры используемого метода. Зависят от информационного объекта<br>
+* method:string - строковое название метода. Обязательно с точкой - частью активного имени объекта;
+* params:Array - параметры используемого метода. Зависят от информационного объекта.<br>
 
 ### snapshot()
 Возвращает объект содержащий картину мира.<br>
 Каждый элемент массива snapshot содержит следующие поля:
 * entityType - возвращает число означающие тип кластера :<br>
 
-1. [Cluster](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
-2. [Factory](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree) 
-3. [Detector] (https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
-4. [Generator](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
-5. [Defender](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
-6. [Disabler](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
-7. [Improver](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
-
-* bytes - количество байт в кластере
-* entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя.
+1. [Cluster](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
+2. [Factory](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree); 
+3. [Detector] (https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
+4. [Generator](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
+5. [Defender](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
+6. [Disabler](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
+7. [Improver](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).
+* bytes - количество байт в кластере;
+* entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя;
 * clientid - содержит id клиента или врага(если он был разведан).
 
 
@@ -93,8 +92,8 @@ API игры - это механизм при помощи которого, в�
 Свойство возвращающее ID клиента подробнее в [инфраструктуре игры](https://github.com/ElesarW3D/GuidByCyberFight/wiki/infrastructure)
 
 
-### loop(length, callback,finishCallback)
+### loop(length, callback, finishCallback)
 Метод реализующий асинхронный цикл. Количество итераций не превышает 1000, таймер между итерациями 10 мс.<br>
-* length:int - количество итераций.
-* callback:function - метод исполняемый при наступлении каждой итерации
-* finishCallback:function - метод исполняемый по завершении всех итераций<br>
+* length:int - количество итераций;
+* callback:function - метод исполняемый при наступлении каждой итерации;
+* finishCallback:function - метод исполняемый по завершении всех итераций.<br>
