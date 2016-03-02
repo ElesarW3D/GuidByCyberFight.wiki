@@ -68,7 +68,7 @@ API игры - это механизм при помощи которого, в�
          
 * from:int - позиция информационного объекта применяемого,в который будет использовать метод;
 * method:string - строковое название метода. Обязательно с точкой - частью активного имени объекта;
-* params:Array - параметры используемого метода. Зависят от информационного объекта.<br>
+* params:Array - параметры используемого метода. Зависят от информационного объекта. Примеры см. в [дереве объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
 
 ### snapshot()
 Возвращает объект содержащий картину мира.<br>
@@ -82,6 +82,7 @@ API игры - это механизм при помощи которого, в�
 5. [Defender](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
 6. [Disabler](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
 7. [Improver](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).
+
 * bytes - количество байт в кластере;
 * entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя;
 * clientid - содержит id клиента или врага(если он был разведан).
