@@ -15,6 +15,8 @@ Snapshot - метод [API](https://github.com/ElesarW3D/GuidByCyberFight/wiki/A
  * entityid
  * clientid
  Поле clientid необходимо, чтобы в случае удачной разведки противника можно было различать клетки. Узнать свой Id можно используя метод [API](https://github.com/ElesarW3D/GuidByCyberFight/wiki/API) clientidGet(), у нейтральной клетки сlientID === 0.
+
+
 ## Байты
 Байт - основной добывающийся в игре ресурс.За счет данного ресурса в игре можно:
 * Создавать информационный объект;
