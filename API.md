@@ -93,8 +93,10 @@ API игры - это механизм при помощи которого, в�
 Свойство возвращающее ID клиента подробнее в [инфраструктуре игры](https://github.com/ElesarW3D/GuidByCyberFight/wiki/infrastructure)
 
 
-### loop(length, callback, finishCallback)
-Метод реализующий асинхронный цикл. Количество итераций не превышает 1000, таймер между итерациями 10 мс.<br>
+### loop(length, callback=function(index), finishCallback)
+Метод реализующий асинхронный цикл. Количество итераций не превышает 1000, таймер между итерациями 10 мс. Методы могут принимать параметры<br>
 * length:int - количество итераций;
 * callback:function - метод исполняемый при наступлении каждой итерации;
-* finishCallback:function - метод исполняемый по завершении всех итераций.<br>
+* finishCallback:function - метод исполняемый по завершении всех итераций;
+* index:int - текущее значение length в итерации.
+`CyberFight.API.loop(255, doSomething(index), finishFunction());`
