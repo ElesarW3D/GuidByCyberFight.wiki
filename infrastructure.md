@@ -8,7 +8,7 @@
 * storageSet;
 * storageGet;
 
-## Игровое поле - shopshot
+## Игровое поле - snapshot
 Snapshot - метод [API](https://github.com/ElesarW3D/GuidByCyberFight/wiki/API) предназначенный для получения информации о каждом кластере игрового поля.Результат выполнения содержит массив из 256 кластеров и у каждого 4 поля:
  * entityType
  * bytes
