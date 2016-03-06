@@ -25,14 +25,14 @@ API игры - это механизм при помощи которого, в�
 * callback:function  - это метод, который будет выполнять по таймеру;
 * time:int  - интервал таймер в миллисекундах.
 Пример:<br>
-`CyberFight.API.intervalSet("Tick", function () {`
-      `var tick =  CyberFight.API.storageGet("countTick");`
-      `CyberFight.API.storageSet("countTick",tick+1);`
-   `});`<br>
+`CyberFight.API.intervalSet("Tick", function () {
+ var tick =  CyberFight.API.storageGet("countTick");
+ CyberFight.API.storageSet("countTick",tick+1);
+ });`
 
 ### intervalClear(name)
 Очищает ранее установленный таймер.<br>
-  * name:string  - имя таймера;     <br>  
+  * name:string  - имя таймера.     <br>  
 
 ### move(from,to,count)
 
@@ -46,7 +46,7 @@ API игры - это механизм при помощи которого, в�
 `CyberFight.API.move(myCluster, target, 11);`
 
 ### upgrade(from,type)
-Позволяет изменить тип информационного объекта, на одного из потомков.<br>    
+Позволяет изменить тип информационного объекта на одного из потомков.<br>    
 * from:int  - позиция информационного объекта применяемого, который будет преобразован объект потомок;
 * type:string - название информационного объекта - потомка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).<br>
 Пример<br>
@@ -56,7 +56,7 @@ API игры - это механизм при помощи которого, в�
 `CyberFight.API.upgrade(target, "Factory");`
 
 ### degrade(from,type)
- Позволяет изменить тип информационного объекта, на одного из предков.<br>
+ Позволяет изменить тип информационного объекта на одного из предков.<br>
         
 * from:int - позиция информационного объекта применяемого, который будет преобразован объект предок;
 * type:string - название информационного объекта - предка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).<br>
