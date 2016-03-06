@@ -8,13 +8,6 @@
 * storageSet;
 * storageGet;
 
-## Игровое поле - snapshot
-Snapshot - метод [API](https://github.com/ElesarW3D/GuidByCyberFight/wiki/API) предназначенный для получения информации о каждом кластере игрового поля.Результат выполнения содержит массив из 256 кластеров и у каждого 4 поля:
- * entityType
- * bytes
- * entityid
- * clientid
- Поле clientid необходимо, чтобы в случае удачной разведки противника можно было различать клетки. Узнать свой Id можно используя метод [API](https://github.com/ElesarW3D/GuidByCyberFight/wiki/API) clientidGet(), у нейтральной клетки сlientID === 0.
 
 
 ## Байты
