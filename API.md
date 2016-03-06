@@ -14,9 +14,9 @@ API игры - это механизм при помощи которого, в�
 
 `CyberFight.API.storageSet('Message', "Hello, world");`<br>
 
-### storageGet(string name)
+### storageGet(name)
 Функция предназначена для получения объекта, помещенного в хранилище объектов.<br>
-* name - имя объекта извлекаемого с хранилища<br>
+* name:string - имя объекта извлекаемого с хранилища<br>
 <br>
 
 ### intervalSet(name, callback,time=1000)
