@@ -25,6 +25,7 @@ API игры - это механизм при помощи которого, в�
 * callback:function  - это метод, который будет выполнять по таймеру;
 * time:int  - интервал таймер в миллисекундах.
 Пример:<br>
+
 `CyberFight.API.intervalSet("Tick", function () {
  var tick =  CyberFight.API.storageGet("countTick");
  CyberFight.API.storageSet("countTick",tick+1);
