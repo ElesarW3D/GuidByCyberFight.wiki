@@ -95,9 +95,11 @@ storageSet('Message', "Hello, world");`<br>
 * clientid - содержит id клиента или врага, если он был разведан.
 * тип функции: **синхронная**<br>
 
-### clientidGet()
+### clientidGet(fanction(val))
 
 Свойство возвращающее ID клиента. В объекте полученном при помощи snapshot() есть поле - **clientid**. Оно содержит идентификатор клиента или врага, если он был разведан. Если **clientid** равен  **clientidGet()**, то ячейка принадлежит игроку. У нейтральной клетки **clientid** === 0. 
+* fanction - метод использующий **clientid**;
+   * val - val = **clientid**;
 * тип функции: **синхронная**<br>
 
 ### loop(length, function(index))
