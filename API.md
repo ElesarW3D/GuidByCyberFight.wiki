@@ -21,7 +21,7 @@ storageSet('Message', "Hello, world");`<br>
 * name:string - имя объекта извлекаемого из хранилища<br>
 * тип функции: **синхронная**<br>
 Пример:<br>
-`CyberFight.API.storageSet('Message', "Hello, world");`<br>
+`var message = CyberFight.API.storageGet('Message');`<br>
 
 
 ### intervalSet(name,time)
@@ -49,9 +49,7 @@ storageSet('Message', "Hello, world");`<br>
 * count:int  - количество байт для перемещения.<br>
 * тип функции: **синхронная**<br>
 Пример<br>
-`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br> 
-`var myPosition = CyberFight.API.storageGet("myPosition");`
-`CyberFight.API.move(myPosition, target, 11);`
+`CyberFight.API.move(100, 101, 11);`
 
 ### upgrade(from,type)
 Позволяет изменить тип информационного объекта на одного из потомков.<br>    
@@ -59,10 +57,10 @@ storageSet('Message', "Hello, world");`<br>
 * type:string - название информационного объекта - потомка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).<br>
 * тип функции: **синхронная**<br>
 Пример<br>
-`var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br>  
-`var myCluster = CyberFight.API.storageGet("myCluster");`
-`CyberFight.API.move(myCluster, target, 11);`<br>  
-`CyberFight.API.upgrade(target, "Factory");`
+`CyberFight.API target = Math.floor(Math.random() * (256 - 1 + 1) + 1);`<br>
+`var myCluster = CyberFight.API.storageGet("myCluster");`<br>
+`CyberFight.API.move(myCluster, target, 11);`<br>
+`.upgrade(target, "Factory");`
 
 ### degrade(from,type)
  Позволяет изменить тип информационного объекта на одного из предков.<br>
