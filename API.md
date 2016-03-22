@@ -32,16 +32,14 @@ storageSet('Message', "Hello, world");`<br>
 * тип функции: **асинхронная**<br>
 Пример:<br>
 
-`CyberFight.API.intervalSet("Tick", function () {
- var tick =  CyberFight.API.storageGet("countTick");
- CyberFight.API.storageSet("countTick",tick+1);
- });`
+`CyberFight.API.intervalSet("Tick",1000)`<br>
+`.method(function())`<br>
 
 ### intervalClear(name)
 Очищает ранее установленный таймер.<br>
   * name:string  - имя таймера.     <br>  
   * тип функции: **синхронная**<br>
-
+`CyberFight.API.intervalClear("Tick")`<br>
 
 ### move(from,to,count)
 
@@ -111,3 +109,9 @@ storageSet('Message', "Hello, world");`<br>
   * index:int - текущее значение length в итерации.
 * тип функции: **асинхронная**<br>  
 `CyberFight.API.loop(255, function(index){});`
+
+### method(callback)
+Метод <br>
+
+* callback:function - метод исполняемый при наступлении каждой итерации;
+* тип функции: **синхронная**<br>
