@@ -16,9 +16,9 @@ outcome.A = CyberFight.API.snapshot();
 * тип функции: **синхронная**
 
 Пример:
+
 ```javascript
-CyberFight.API.
-storageSet('Message', "Hello, world");
+CyberFight.API.storageSet('Message', "Hello, world");
 ```
 
 ### storageGet(name)
