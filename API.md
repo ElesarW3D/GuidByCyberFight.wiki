@@ -4,7 +4,7 @@
 Специальный объект при помощи которого на клиенте можно получить результат выполнения действий на сервере. В нем можно создавать произвольные поля, куда помещать информацию.
 
 ```javascript
-outcome.A = CyberFight.API.snapshot();
+outcome.snapshot = CyberFight.API.snapshot();
 ```
 
 ## Функции CyberFight.API
