@@ -43,10 +43,11 @@ var message = CyberFight.API.storageGet('Message');
 Пример:
 
 ```javascript
-CyberFight.API.intervalSet("Tick",1000)
-.method(function(){
-//рабочий код
-});
+CyberFight.API
+    .intervalSet("Tick",1000)
+    .method(function(){
+     //рабочий код
+    });
 ```
 
 ### intervalClear(name)
