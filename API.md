@@ -109,32 +109,34 @@ CyberFight.API.degrade(target, "Cluster");
 * тип функции: **синхронная**
 
 ### snapshot()
-Возвращает объект содержащий картину мира.<br>
+Возвращает объект содержащий картину мира.
 Каждый элемент массива snapshot содержит следующие поля:
-* entityType - возвращает число означающие тип кластера :
 
-1. [Cluster](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
-2. [Factory](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree); 
-3. [Detector] (https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
-4. [Generator](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
-5. [Defender](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
-6. [Disabler](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree);
-7. [Improver](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).
+* entityType - возвращает число означающие тип кластера:
 
+    **1** -  [Cluster](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
+    **2** -  [Factory](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br> 
+    **3** -  [Detector] (https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
+    **4** -  [Generator](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
+    **5** -  [Defender](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
+    **6** -  [Disabler](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
+    **7** -  [Improver](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
 * bytes - количество байт в кластере;
 * entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя;
 * clientid - содержит id клиента или врага, если он был разведан.
-* тип функции: **синхронная**<br>
+* тип функции: **синхронная**
 
 ### clientidGet(function(val))
 
-Свойство возвращающее ID клиента. В объекте полученном при помощи snapshot() есть поле - **clientid**. Оно содержит идентификатор клиента или врага, если он был разведан. Если **clientid** равен  **clientidGet()**, то ячейка принадлежит игроку. У нейтральной клетки **clientid** === 0. 
-* fanction - метод использующий **clientid**;
+Свойство возвращающее ID клиента. В объекте полученном при помощи snapshot() есть поле - **clientid**. Оно содержит идентификатор клиента или врага, если он был разведан. Если **clientid** равен  **clientidGet()**, то ячейка принадлежит игроку. У нейтральной клетки **clientid** === 0.
+ 
+* function - метод использующий **clientid**;
    * val - val = **clientid**;
-* тип функции: **синхронная**<br>
+* тип функции: **синхронная**
 
 ### loop(length, function(index))
-Метод реализующий асинхронный цикл. Количество итераций не превышает 1024, таймер между итерациями 1 мс. Методы могут принимать параметры. Моделью запрещено помещать внутри loop еще один цикл loop.<br>
+Метод реализующий асинхронный цикл. Количество итераций не превышает 1024, таймер между итерациями 1 мс. Методы могут принимать параметры. Моделью запрещено помещать внутри loop еще один цикл loop.
+
 * length:int - количество итераций;
 * function(index):function - метод исполняемый при наступлении каждой итерации;
   * index:int - текущее значение length в итерации.
