@@ -33,7 +33,7 @@ storageSet('Message', "Hello, world");
 var message = CyberFight.API.storageGet('Message');
 ```
 
-### intervalSet(name,time)
+### intervalSet(name, time)
 Позволяет создать таймер и назначить метод обработчик к нему. У каждого пользователя одновременно не может быть более 5 интервалов. Все последующие методы в одной цепочке будут выполняться в рамках этого интервала.
 
 * name:string  - имя таймера;
@@ -59,7 +59,7 @@ CyberFight.API.intervalSet("Tick",1000)
 CyberFight.API.intervalClear("Tick");
 ```
 
-### move(from,to,count)
+### move(from, to, count)
 
 Метод для перемещения байт. **Внимание**! Если переместить все байты из ячейки, то ячейка разрушится и станет нейтральной с 0 байт.
 
@@ -74,7 +74,7 @@ CyberFight.API.intervalClear("Tick");
 CyberFight.API.move(100, 101, 11);
 ```
 
-### upgrade(from,type)
+### upgrade(from, type)
 Позволяет изменить тип информационного объекта на одного из потомков.
 
 * from:int  - позиция информационного объекта игрока, который будет преобразован в объект потомок;
@@ -88,7 +88,7 @@ var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
 CyberFight.API.upgrade(target, "Factory");
 ```
 
-### degrade(from,type)
+### degrade(from, type)
  Позволяет изменить тип информационного объекта на одного из предков.
         
 * from:int - позиция информационного объекта игрока, который будет  преобразован в объект предок;
@@ -100,7 +100,7 @@ var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
 CyberFight.API.degrade(target, "Cluster");
 ```
 
-### invoke(from,method,params)
+### invoke(from, method, params)
 Позволяет использовать активные методы информационных объектов.
          
 * from:int - позиция информационного объекта игрока, из которой используется метод;
