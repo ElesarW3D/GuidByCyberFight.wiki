@@ -154,8 +154,20 @@ CyberFight.API.loop(255, function(index){});
 * `callback: function` - пользовательская функция;
 * тип функции: **синхронная**
 
+```javascript 
+CyberFight.API.method(function(){});
+```
+
 ### define(name, obj)
 Метод API предназначенный для добавления поля в контекст.<br>
 * `name: string` - имя объекта;
 * `obj: object` - объект добавляемый в контекст.
-* тип функции: **синхронная**<br>
+* тип функции: **синхронная**
+
+```javascript 
+CyberFight.API
+    .define("ten",10);
+    .method(function(){
+     var getTen = this.ten
+    }
+```
