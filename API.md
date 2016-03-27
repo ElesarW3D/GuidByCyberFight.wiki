@@ -1,37 +1,20 @@
 
-## Вспомогательные объект API
-### outcome
-Специальный объект при помощи которого на клиенте можно получить результат выполнения действий на сервере. В нем можно создавать произвольные поля, куда помещать информацию.
+# Функции CyberFight.API
 
-```javascript
-outcome.snapshot = CyberFight.API.snapshot();
-```
+## Стандартные методы: объявления переменных, методов и циклов
 
-## Функции CyberFight.API
-
-### storageSet(name, obj)
-Функция предназначена для помещения объекта в хранилище на сервере.
-
+### define(name, obj)
+Метод API предназначенный для добавления поля в контекст.<br>
 * `name: string` - имя объекта;
-* `obj: object` - объект помещаемый на сервер.
+* `obj: object` - объект добавляемый в контекст.
 * тип функции: **синхронная**
 
-Пример:
-
-```javascript
-CyberFight.API.storageSet('Message', "Hello, world");
-```
-
-### storageGet(name)
-Функция предназначена для получения объекта, помещенного в хранилище на сервере.
-
-* `name: string` - имя объекта извлекаемого из хранилища
-* тип функции: **синхронная**
-
-Пример:
-
-```javascript
-var message = CyberFight.API.storageGet('Message');
+```javascript 
+CyberFight.API
+    .define("ten",10);
+    .method(function(){
+     var getTen = this.ten
+    }
 ```
 
 ### intervalSet(name, time)
@@ -60,35 +43,28 @@ CyberFight.API
 ```javascript
 CyberFight.API.intervalClear("Tick");
 ```
+### loop(length, callback)
+Метод реализующий асинхронный цикл. Количество итераций не превышает 1024, таймер между итерациями 1 мс. Методы могут принимать параметры. Моделью запрещено помещать внутри loop еще один цикл loop.
 
-### move(from, to, count)
+* `length: number`- количество итераций;
+* `callback: function` - принимает `index`, вызываемая каждую итерацию;
+  * `index: number` - индекс итерации.
+* тип функции: **асинхронная**
 
-Метод для перемещения байт. **Внимание**! Если переместить все байты из ячейки, то ячейка разрушится и станет нейтральной с 0 байт.
+```javascript 
+CyberFight.API.loop(255, function(index){});
+```
+### method(callback)
+Метод API предназначенный для добавления в цепочку вызовов.
 
-* `from: number` - позиция информационного объекта игрока, из которой будут изъяты байты;
-* `to: number` - кластер куда они будут помещены;
-* `count: number`  - количество байт для перемещения.
+* `callback: function` - пользовательская функция;
 * тип функции: **синхронная**
 
-Пример:
-
-```javascript
-CyberFight.API.move(100, 101, 11);
+```javascript 
+CyberFight.API.method(function(){});
 ```
 
-### upgrade(from, type)
-Позволяет изменить тип информационного объекта на одного из потомков.
-
-* `from: number` - позиция информационного объекта игрока, который будет преобразован в объект потомок;
-* `type: string` - название информационного объекта - потомка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).
-* тип функции: **синхронная**
-
-Пример:
-
-```javascript
-var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
-CyberFight.API.upgrade(target, "Factory");
-```
+## Методы игрового взаимодействия
 
 ### degrade(from, type)
  Позволяет изменить тип информационного объекта на одного из предков.
@@ -110,8 +86,51 @@ CyberFight.API.degrade(target, "Cluster");
 * `params: array` - параметры используемого метода. Зависят от информационного объекта. Примеры см. в [дереве объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
 * тип функции: **синхронная**
 
-### snapshot()
+### move(from, to, count)
+
+Метод для перемещения байт. **Внимание**! Если переместить все байты из ячейки, то ячейка разрушится и станет нейтральной с 0 байт.
+
+* `from: number` - позиция информационного объекта игрока, из которой будут изъяты байты;
+* `to: number` - кластер куда они будут помещены;
+* `count: number`  - количество байт для перемещения.
+* тип функции: **синхронная**
+
+Пример:
+
+```javascript
+CyberFight.API.move(100, 101, 11);
+```
+
+### upgrade(from, type)
+
+Позволяет изменить тип информационного объекта на одного из потомков.
+
+* `from: number` - позиция информационного объекта игрока, который будет преобразован в объект потомок;
+* `type: string` - название информационного объекта - потомка. см [Дерево объектов](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree).
+* тип функции: **синхронная**
+
+Пример:
+
+```javascript
+var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
+CyberFight.API.upgrade(target, "Factory");
+```
+
+## Вспомогательные методы
+
+
+### clientidGet(callback)
+
+Свойство возвращающее ID клиента. В объекте полученном при помощи snapshot() есть поле - **clientid**. Оно содержит идентификатор клиента или врага, если он был разведан. Если **clientid** равен  **clientidGet()**, то ячейка принадлежит игроку. У нейтральной клетки **clientid** === 0.
+ * `callback: function(clientid)` - - метод использующий **clientid**.
+  * `clientid: string` - значение **clientid**.
+* тип функции: **синхронная**
+
+### snapshot(callback)
 Возвращает объект содержащий картину мира.
+* `callback: function(snapshot)` - метод, использующий картину мира.
+  * `snapshot: array` - массив значений картины мира.
+
 Каждый элемент массива snapshot содержит следующие поля:
 
 * entityType - возвращает число означающие тип кластера:
@@ -128,46 +147,34 @@ CyberFight.API.degrade(target, "Cluster");
 * clientid - содержит id клиента или врага, если он был разведан.
 * тип функции: **синхронная**
 
-### clientidGet(function(val))
+### storageGet(name)
+Функция предназначена для получения объекта, помещенного в хранилище на сервере.
 
-Свойство возвращающее ID клиента. В объекте полученном при помощи snapshot() есть поле - **clientid**. Оно содержит идентификатор клиента или врага, если он был разведан. Если **clientid** равен  **clientidGet()**, то ячейка принадлежит игроку. У нейтральной клетки **clientid** === 0.
- 
-* function - метод использующий **clientid**;
-   * val - val = **clientid**;
+* `name: string` - имя объекта извлекаемого из хранилища
 * тип функции: **синхронная**
 
-### loop(length, callback)
-Метод реализующий асинхронный цикл. Количество итераций не превышает 1024, таймер между итерациями 1 мс. Методы могут принимать параметры. Моделью запрещено помещать внутри loop еще один цикл loop.
+Пример:
 
-* `length: number`- количество итераций;
-* `callback: function` - принимает `index`, вызываемая каждую итерацию;
-  * `index: number` - индекс итерации.
-* тип функции: **асинхронная**
-
-```javascript 
-CyberFight.API.loop(255, function(index){});
+```javascript
+var message = CyberFight.API.storageGet('Message');
 ```
 
-### method(callback)
-Метод API предназначенный для добавления в цепочку вызовов.
+### storageSet(name, obj)
+Функция предназначена для помещения объекта в хранилище на сервере.
 
-* `callback: function` - пользовательская функция;
-* тип функции: **синхронная**
-
-```javascript 
-CyberFight.API.method(function(){});
-```
-
-### define(name, obj)
-Метод API предназначенный для добавления поля в контекст.<br>
 * `name: string` - имя объекта;
-* `obj: object` - объект добавляемый в контекст.
+* `obj: object` - объект помещаемый на сервер.
 * тип функции: **синхронная**
 
-```javascript 
-CyberFight.API
-    .define("ten",10);
-    .method(function(){
-     var getTen = this.ten
-    }
+Пример:
+
+```javascript
+CyberFight.API.storageSet('Message', "Hello, world");
+```
+
+### outcome
+Специальный объект при помощи которого на клиенте можно получить результат выполнения действий на сервере. В нем можно создавать произвольные поля, куда помещать информацию.
+
+```javascript
+CyberFight.API.snapshot(function(snapshot){outcome.snapshot = snapshot});
 ```
