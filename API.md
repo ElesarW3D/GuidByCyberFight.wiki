@@ -151,19 +151,24 @@ CyberFight.API.clientidGet(function(el){this.define("el",el)});
 * тип функции: **синхронная**
 
 ```javascript
-CyberFight.API.snapshot(function(mas){this.define("mas",mas)});
+CyberFight.API.snapshot(function(mas){
+    this.define("mas",mas)
+    });
 ```
 
-### storageGet(name)
+### storageGet(name,callback)
 Функция предназначена для получения объекта, помещенного в хранилище на сервере.
-
 * `name: string` - имя объекта извлекаемого из хранилища
+* `callback: function(val)` -  метод использующий объект из хранилища.
+ * `val` - объект из хранилища.
 * тип функции: **синхронная**
 
 Пример:
 
 ```javascript
-var message = CyberFight.API.storageGet('Message');
+CyberFight.API.storageGet('Message',function(message){
+    this.define("Message",message);
+    });
 ```
 
 ### storageSet(name, obj)
