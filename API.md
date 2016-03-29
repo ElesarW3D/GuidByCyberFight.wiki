@@ -125,6 +125,9 @@ CyberFight.API.upgrade(target, "Factory");
  * `callback: function(clientid)` - - метод использующий **clientid**.
   * `clientid: string` - значение **clientid**.
 * тип функции: **синхронная**
+```javascript
+CyberFight.API.clientidGet(function(el){this.define("el",el)});
+```
 
 ### snapshot(callback)
 Возвращает объект содержащий картину мира.
@@ -146,6 +149,10 @@ CyberFight.API.upgrade(target, "Factory");
 * entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя;
 * clientid - содержит id клиента или врага, если он был разведан.
 * тип функции: **синхронная**
+
+```javascript
+CyberFight.API.snapshot(function(mas){this.define("mas",mas)});
+```
 
 ### storageGet(name)
 Функция предназначена для получения объекта, помещенного в хранилище на сервере.
