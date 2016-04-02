@@ -47,12 +47,18 @@ CyberFight.API.move(<ваша ячейка>, 1, 11).upgrade(1, "Factory");
 Когда во второй фабрике будет более 6 байт можно выполнить:
 
 ```javascript 
-CyberFight.API.move(<ваша ячейка>, 2, 6).move(1, 2, 6).upgrade(2, "Factory");
+CyberFight.API.
+    move(<ваша ячейка>, 2, 6).
+    move(1, 2, 6).upgrade(2, "Factory");
 ```
 Когда в третьей фабрике будет более 4 байт можно выполнить:
 
 ```javascript 
-CyberFight.API.move(<ваша ячейка>, 3, 4).move(1, 3, 4).move(2, 3, 4).upgrade(3, "Factory");
+CyberFight.API.
+    move(<ваша ячейка>, 3, 4).
+    move(1, 3, 4).
+    move(2, 3, 4).
+    upgrade(3, "Factory");
 ```
 4 фабрике вам точно хватить, чтобы победить бота, с игроком же процесс деления должен продолжать на протяжении всей игры.
 
