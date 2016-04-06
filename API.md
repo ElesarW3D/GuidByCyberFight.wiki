@@ -137,7 +137,7 @@ CyberFight.API.clientidGet(function(el){this.define("el",el)});
 
 Каждый элемент массива snapshot содержит следующие поля:
 
-* entityType - возвращает число означающие тип кластера:
+* `entityType:number' - возвращает число означающие тип кластера:
 
     **1** -  [Cluster](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
     **2** -  [Factory](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br> 
@@ -146,9 +146,14 @@ CyberFight.API.clientidGet(function(el){this.define("el",el)});
     **5** -  [Defender](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
     **6** -  [Disabler](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
     **7** -  [Improver](https://github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
-* bytes - количество байт в кластере;
-* entityid - адрес памяти на поле: 1 = первая ячейка, а 256 последняя;
-* clientid - содержит id клиента или врага, если он был разведан.
+* `bytes:number` - количество байт в кластере;
+* `entityid:number` - адрес памяти на поле: 1 = первая ячейка, а 256 последняя;
+* `clientid:number` - содержит id клиента или врага, если он был разведан.
+* `handlers:array` - содержит информацию о методах.
+    * `name:string` - имя метода. Массив handlers ассоциативный, поэтому по полю name к нему можно обращаться;
+    * `type:number` - принимает значения 0 и 1. 0 - означает что способность пассивная,а 1 - активная;
+    * `current:number` - отражает процесс выполнения способности, если он равен 0, то способность можно использовать;
+* `statuses:array` - содержит информацию о статусах ячейки.
 * тип функции: **синхронная**
 
 ```javascript
