@@ -53,7 +53,7 @@ CyberFight.API.intervalClear("Tick");
 * тип функции : **асинхронная**
 
 ```javascript 
-CyberFight.API.loop(255, function(index){});
+CyberFight.API.loop(256, function(index){});
 ```
 ### method(callback)
 Метод API предназначенный для добавления в цепочку вызовов.
