@@ -35,7 +35,7 @@
    * В случае промаха теряются все выстреленные байты;
     * Не создает кластер, когда байт передано в клетку больше, чем там было байт противника.
 
- * **способ применения:** `CyberFight.API.invoke(myPosition,".attack",[enemyPosition, count])`;
+ * **способ применения:** `CyberFight.API.invoke(myPosition,".shoot",[enemyPosition, count])`;
 * **Стоимость создания:** 12 байт.<Br>
 
 
