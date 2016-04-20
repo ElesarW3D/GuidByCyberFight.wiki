@@ -66,7 +66,7 @@ CyberFight.API
 
 ```javascript 
 CyberFight.API
-    .intervalSet("Generate",3000)
+    .intervalSet("Generation",3000)
     .snapshot(function(world){
     this.define("world",world);
     })
@@ -91,11 +91,11 @@ CyberFight.API
     .loop(256,function(i)
     {
         var cluster = this.world[i];
-	if (cluster.entityType>1)
-            this.move(cluster.entytyid,1,cluster.bytes-1)
-	else
-	    this.move(cluster.entytyid,1,cluster.bytes)
-    })
+		if (cluster.entityType>1)
+            this.move(cluster.entityid,1,cluster.bytes-1)
+		else
+	    	this.move(cluster.entityid,1,cluster.bytes)
+    });
 ```
 А после переместить в каждую ячейку по 1 байту, можно с помощью этого кода:
 ```javascript
