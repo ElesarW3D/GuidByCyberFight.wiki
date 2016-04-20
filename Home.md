@@ -62,9 +62,38 @@ CyberFight.API
     .move(2, 3, 4)
     .upgrade(3, "Factory");
 ```
-4 фабрике вам точно хватить, чтобы победить бота, с игроком же процесс деления должен продолжать на протяжении всей игры.
+Такой процесс деления эффективный, но не удобный в использовании. Так что лучше написать алгоритм постоянного деления ваших фабрик. Вот простой пример:
 
-4. улучшить её до сканера
-6. запустить метод по таймеру скан ячеек
-7. строить фабрики и улучшать их в сканеры пока не найдешь противника.
-8. найти и начать атаковать.
+```javascript 
+CyberFight.API
+    .intervalSet("Generate",3000)
+    .snapshot(function(world){
+	this.define("world",world);
+    })
+   .loop(256,function(i)
+   {
+	var cluster = world[i];
+	if (cluster.entityType>1)
+	{
+		var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
+		this.move(cluster.entityid,target,11).upgrade(target,"Factory");	
+	}
+   });
+```
+Когда общая сумма байт во всех ячейках будет более 256 можно эффективно разведать карту при помощи метода move.
+Для этого надо собрать байты в одной ячейке:
+
+```javascript
+CyberFight.API
+    .snapshot(function(world){
+        this.define("world",world);
+    })
+    .loop(256,function(i)
+    {
+        var cluster = this.world[i];
+	if (cluster.entityType>1)
+            this.move(cluster.entytyid,1,cluster.bytes-1)
+	else
+	    this.move(cluster.entytyid,1,cluster.bytes)
+    })
+```
