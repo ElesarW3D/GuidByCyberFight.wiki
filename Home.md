@@ -68,16 +68,16 @@ CyberFight.API
 CyberFight.API
     .intervalSet("Generate",3000)
     .snapshot(function(world){
-	this.define("world",world);
+    this.define("world",world);
     })
    .loop(256,function(i)
    {
-	var cluster = world[i];
-	if (cluster.entityType>1)
-	{
-		var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
-		this.move(cluster.entityid,target,11).upgrade(target,"Factory");	
-	}
+    var cluster = this.world[i];
+    if (cluster.entityType>1 && cluster.bytes>11)
+    {
+        var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
+        this.move(cluster.entityid,target,11).upgrade(target,"Factory");    
+    }
    });
 ```
 Когда общая сумма байт во всех ячейках будет более 256 можно эффективно разведать карту при помощи метода move.
