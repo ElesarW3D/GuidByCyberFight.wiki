@@ -72,17 +72,14 @@ CyberFight.API
 CyberFight.API
     .intervalSet("Generation",3000)
     .snapshot(function(world){
-    this.define("world",world);
+        this.define("world",world);
     })
-   .loop(256,function(i)
-   {
-    var cluster = this.world[i];
-    if (cluster.entityType>1 && cluster.bytes>11)
-    {
-        var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
-        this.move(cluster.entityid,target,11).upgrade(target,"Factory");    
-    }
-   });
+   .loop(256,function(i){
+        var cluster = this.world[i];
+        if (cluster.entityType>1 && cluster.bytes>11){
+            var target = Math.floor(Math.random() * (256 - 1 + 1) + 1);
+            this.move(cluster.entityid,target,11).upgrade(target,"Factory");    
+    }});
 ```
 Когда общая сумма байт во всех ячейках будет более 256 можно эффективно разведать карту при помощи метода move.
 Для этого надо собрать байты в одной ячейке:
@@ -92,24 +89,22 @@ CyberFight.API
     .snapshot(function(world){
         this.define("world",world);
     })
-    .loop(256,function(i)
-    {
+    .loop(256,function(i){
         var cluster = this.world[i];
-		if (cluster.entityType>1)
+	if (cluster.entityType>1)
             this.move(cluster.entityid,1,cluster.bytes-1)
-		else
-	    	this.move(cluster.entityid,1,cluster.bytes)
+	else
+	    this.move(cluster.entityid,1,cluster.bytes);
     });
 ```
-А после переместить в каждую ячейку по 1 байту, можно с помощью этого кода:
+А после переместить в каждую ячейку по 1 байту,это можно сделать с помощью этого кода:
 ```javascript
 CyberFight.API
-    .loop(256,function(i)
-    {
+    .loop(256,function(i){
 	this.move(1,i,1);	
     });
 ```
-После у вас будет картина аналогичная рисунку 9. Ячейка противника так как она производит байты будет защищена от перемещения одного байта. Данная ячейка будет черной и именно её индекс указываем вместо <ячейка противника>. Для большей эффективности ячейка 1 преобразуется в бластер - он может наносить дополнительный урон, но не может создавать кластеры.
+После у вас будет картина аналогичная рисунку 9. Ячейка противника так как она производит байты будет защищена от перемещения одного байта. Данная ячейка будет черной и именно её индекс указываем вместо <ячейка противника>. Для большей эффективности ячейка 1 преобразуется в пушку - она может наносить дополнительный урон, но не может создавать кластеры.
 
 ```javascript
 CyberFight.API
