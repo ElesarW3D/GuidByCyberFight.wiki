@@ -113,6 +113,6 @@ CyberFight.API
         this.define("world",world);
     })
     .upgrade(1,"Blaster")
-    .invoke(1,".attack",[<enemyPosition>,world[0].bytes-1);
+    .invoke(1,".attack",[<enemyPosition>,world[0].bytes-1]);
 ```
 Если вдруг у вас не получилось её уничтожить, то соберите байты еще раз в первую ячейку.
