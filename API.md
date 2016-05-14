@@ -145,7 +145,8 @@ CyberFight.API.clientidGet(function(el){this.define("el",el)});
     **4** -  [Generator](https : //github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
     **5** -  [Defender](https : //github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
     **6** -  [Disabler](https : //github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
-    **7** -  [Improver](https : //github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)
+    **7** -  [Improver](https : //github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
+    **8** -  [Shooter](https : //github.com/ElesarW3D/GuidByCyberFight/wiki/ObjectTree)<br>
 * `bytes : number` - количество байт в кластере;
 * `entityid : number` - адрес памяти на поле : 1 = первая ячейка, а 256 последняя;
 * `clientid : number` - содержит id клиента или врага, если он был разведан.
